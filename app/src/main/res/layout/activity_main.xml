@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="user"
+            type="com.example.myapplication2.models.User" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:gravity="center">
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Введіть ім'я"
+            android:minHeight="48dp"
+            android:text="@={user.firstName}" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Введіть прізвище"
+            android:minHeight="48dp"
+            android:text="@={user.lastName}" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Введіть вік"
+            android:inputType="number"
+            android:minHeight="48dp"
+            android:text="@={user.age}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="22sp"
+            android:layout_marginTop="30dp"
+            android:text='@{"Привіт, " + user.firstName + " " + user.lastName}' />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Увага: ви неповнолітній!"
+            android:textColor="#FF0000"
+            android:visibility="@{user.age.empty || Integer.parseInt(user.age) &lt; 18 ? 0 : 8}" />
+
+    </LinearLayout>
+</layout>
